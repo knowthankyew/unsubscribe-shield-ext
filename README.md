@@ -138,7 +138,7 @@ Clone the repository and run:
 
 The test suite and claims linter verify all security guarantees and invariant bounds:
 
-- **Vitest Unit Tests (6/6 automated unit tests pass)**:
+- **Vitest Unit Tests (7/7 automated unit tests pass)**:
   Verifies sterile executor parameters (`credentials: 'omit'`, `redirect: 'manual'`, stream cancel), 10 MB size bounds, and raw byte preservation:
   ```bash
   npm run test:unit

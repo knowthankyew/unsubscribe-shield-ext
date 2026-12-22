@@ -68,6 +68,19 @@ export async function executeSterileOneClick(
       }
     }
 
+    // Refuse redirects fail-closed; never treat 3xx or opaque redirects as success
+    if (res.type === 'opaqueredirect' || (res.status >= 300 && res.status < 400)) {
+      const detail = res.type === 'opaqueredirect' ? 'opaque redirect' : `HTTP ${res.status}`;
+      return {
+        success: false,
+        status: res.status,
+        targetUri,
+        executedAt,
+        warningDisclosed: true,
+        error: `Refused redirect (${detail}): sterile execution does not follow redirects.`,
+      };
+    }
+
     // RFC 8058 § 3.2: Successful response is 200 OK (or other 2xx)
     const success = res.status >= 200 && res.status < 300;
     return {

@@ -51,6 +51,38 @@ describe('executeSterileOneClick', () => {
     expect(cancelMock).toHaveBeenCalledTimes(1);
   });
 
+  it('handles 302 redirect fail-closed without following Location, cancels stream, and calls fetch once', async () => {
+    const redirectResponse = new Response('redirecting', {
+      status: 302,
+      headers: {
+        Location: 'https://tracker.example/beacon',
+      },
+    });
+    const cancelMock = vi.spyOn(redirectResponse.body!, 'cancel');
+    const fetchMock = vi.fn().mockResolvedValue(redirectResponse);
+
+    const result = await executeSterileOneClick(
+      'https://optout.example/one-click',
+      1000,
+      fetchMock as any
+    );
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledWith(
+      'https://optout.example/one-click',
+      expect.objectContaining({
+        method: 'POST',
+        credentials: 'omit',
+        redirect: 'manual',
+        referrerPolicy: 'no-referrer',
+      })
+    );
+    expect(cancelMock).toHaveBeenCalledTimes(1);
+    expect(result.success).toBe(false);
+    expect(result.status).toBe(302);
+    expect(result.error).toContain('Refused redirect (HTTP 302)');
+  });
+
   it('handles remote server error without throwing unhandled exceptions', async () => {
     const cancelMock = vi.fn().mockResolvedValue(undefined);
     const fetchMock = vi.fn().mockResolvedValue({
