@@ -24,11 +24,11 @@
   "author": "knowthankyew",
   "license": "MIT",
   "devDependencies": {
-    "@playwright/test": "^1.65.2",
-    "@types/chrome": "^0.3.9",
-    "@types/node": "^26.6.11",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.1",
+    "@playwright/test": "^1.66.0",
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
     "vitest": "^5.1.2"
   }
 }
